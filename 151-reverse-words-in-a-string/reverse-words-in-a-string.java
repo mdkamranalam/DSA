@@ -1,12 +1,36 @@
 class Solution {
-    // Approach 3
+    // Approach 4
     // Time Complexity: O(n)
     // Space Complexity: O(n)
     public String reverseWords(String s) {
-        List<String> words = Arrays.asList(s.trim().split("\\s+"));
+        List<String> words = new ArrayList<>();
+        int n = s.length();
+        for (int i = 0; i < n;) {
+            while (i < n && s.charAt(i) == ' ') {
+                i++;
+            }
+            if (i < n) {
+                StringBuilder sb = new StringBuilder();
+                int j = i;
+                while (j < n && s.charAt(j) != ' ') {
+                    sb.append(s.charAt(j++));
+                }
+                words.add(sb.toString());
+                i = j;
+            }
+        }
         Collections.reverse(words);
         return String.join(" ", words);
     }
+
+    // Approach 3
+    // Time Complexity: O(n)
+    // Space Complexity: O(n)
+    // public String reverseWords(String s) {
+    //     List<String> words = Arrays.asList(s.trim().split("\\s+"));
+    //     Collections.reverse(words);
+    //     return String.join(" ", words);
+    // }
 
     // Approach 2
     // Time Complexity: O(n)
