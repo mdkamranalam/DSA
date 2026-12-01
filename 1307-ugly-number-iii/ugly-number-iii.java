@@ -24,3 +24,6 @@ class Solution {
         return a * b / gcd(a, b);
     }
 }
+
+// Time Complexity: O(log m)
+// Space Complexity: O(1)
