@@ -27,3 +27,6 @@ class Solution {
         return sum;
     }
 }
+
+// Time Complexity: O(logn)
+// Space Complexity: O(1)
