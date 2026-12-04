@@ -10,6 +10,10 @@
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
+        if (head == null || head.next == null) {
+            return true;
+        }
+
         ListNode slow = head;
         ListNode fast = head;
         while (fast != null && fast.next != null) {
@@ -17,19 +21,24 @@ class Solution {
             fast = fast.next.next;
         }
 
-        ListNode p2 = reverseList(slow);
+        ListNode secondHalf = reverseList(slow);
         ListNode p1 = head;
+        ListNode p2 = secondHalf;
+        boolean isPalin = true;
 
-        while (p1 != null && p2 != null) {
+        while (p2 != null) {
             if (p1.val != p2.val) {
-                return false;
+                isPalin = false;
+                break;
             }
 
             p1 = p1.next;
             p2 = p2.next;
         }
 
-        return true;
+        reverseList(secondHalf);
+
+        return isPalin;
     }
 
     private ListNode reverseList(ListNode curr) {
