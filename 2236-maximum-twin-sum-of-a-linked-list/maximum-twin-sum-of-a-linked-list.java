@@ -21,7 +21,7 @@ class Solution {
         slow.next = null;
         ListNode p2 = reverseList(q);
         int max = Integer.MIN_VALUE;
-        while (p1 != null && p2 != null) {
+        while (p1 != null) {
             int maxSum = p1.val + p2.val;
             max = Math.max(max, maxSum);
             p1 = p1.next;
