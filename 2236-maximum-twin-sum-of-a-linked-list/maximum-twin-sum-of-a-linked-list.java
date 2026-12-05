@@ -11,18 +11,19 @@
 class Solution {
     public int pairSum(ListNode head) {
         ListNode slow = head;
-        ListNode fast = head;
+        ListNode fast = head.next;
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
-        ListNode p2 = reverseList(slow);
         ListNode p1 = head;
+        ListNode q = slow.next;
+        slow.next = null;
+        ListNode p2 = reverseList(q);
         int max = Integer.MIN_VALUE;
         while (p1 != null && p2 != null) {
             int maxSum = p1.val + p2.val;
             max = Math.max(max, maxSum);
-
             p1 = p1.next;
             p2 = p2.next;
         }
@@ -42,5 +43,5 @@ class Solution {
     }
 }
 
-// Time Complexity: O()
-// Space Complexity: O()
+// Time Complexity: O(n)
+// Space Complexity: O(1)
