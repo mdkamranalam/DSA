@@ -16,14 +16,12 @@ class Solution {
             slow = slow.next;
             fast = fast.next.next;
         }
+        ListNode secondHalf = reverseList(slow.next);
         ListNode p1 = head;
-        ListNode q = slow.next;
-        slow.next = null;
-        ListNode p2 = reverseList(q);
+        ListNode p2 = secondHalf;
         int max = Integer.MIN_VALUE;
-        while (p1 != null) {
-            int maxSum = p1.val + p2.val;
-            max = Math.max(max, maxSum);
+        while (p2 != null) {
+            max = Math.max(max, p1.val + p2.val);
             p1 = p1.next;
             p2 = p2.next;
         }
@@ -31,15 +29,15 @@ class Solution {
     }
 
     private ListNode reverseList(ListNode head) {
-        ListNode dummy = new ListNode();
         ListNode curr = head;
+        ListNode prev = null;
         while (curr != null) {
-            ListNode next = curr.next;
-            curr.next = dummy.next;
-            dummy.next = curr;
-            curr = next;
+            ListNode temp = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = temp;
         }
-        return dummy.next;
+        return prev;
     }
 }
 
