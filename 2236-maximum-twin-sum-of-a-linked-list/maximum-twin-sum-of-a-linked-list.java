@@ -29,15 +29,16 @@ class Solution {
         return max;
     }
 
-    private ListNode reverseList(ListNode curr) {
-        ListNode prev = null;
+    private ListNode reverseList(ListNode head) {
+        ListNode dummy = new ListNode();
+        ListNode curr = head;
         while (curr != null) {
-            ListNode temp = curr.next;
-            curr.next = prev;
-            prev = curr;
-            curr = temp;
+            ListNode next = curr.next;
+            curr.next = dummy.next;
+            dummy.next = curr;
+            curr = next;
         }
-        return prev;
+        return dummy.next;
     }
 }
 
