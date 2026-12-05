@@ -28,8 +28,7 @@ class Solution {
         return max;
     }
 
-    private ListNode reverseList(ListNode head) {
-        ListNode curr = head;
+    private ListNode reverseList(ListNode curr) {
         ListNode prev = null;
         while (curr != null) {
             ListNode temp = curr.next;
