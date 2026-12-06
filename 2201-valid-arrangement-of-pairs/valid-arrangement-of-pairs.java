@@ -32,5 +32,5 @@ class Solution {
     }
 }
 
-// Time Complexity: O(m)
-// Space Complexity: O(m)
+// Time Complexity: O(n)
+// Space Complexity: O(n)
