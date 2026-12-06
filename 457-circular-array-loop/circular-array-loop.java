@@ -3,31 +3,56 @@ class Solution {
     private int[] nums;
 
     public boolean circularArrayLoop(int[] nums) {
-        n = nums.length;
+        this.n = nums.length;
         this.nums = nums;
+
         for (int i = 0; i < n; ++i) {
             if (nums[i] == 0) {
                 continue;
             }
+
+            boolean isForward = nums[i] > 0;
             int slow = i;
-            int fast = next(i);
-            while (nums[slow] * nums[fast] > 0 && nums[slow] * nums[next(fast)] > 0) {
-                if (slow == fast) {
-                    if (slow != next(slow)) {
-                        return true;
-                    }
+            int fast = i;
+
+            while (true) {
+                slow = getNext(slow, isForward);
+                if (slow == -1)
                     break;
+
+                fast = getNext(fast, isForward);
+                if (fast == -1)
+                    break;
+
+                fast = getNext(fast, isForward);
+                if (fast == -1)
+                    break;
+
+                if (slow == fast) {
+                    return true;
                 }
-                slow = next(slow);
-                fast = next(next(fast));
             }
+
             int j = i;
-            while (nums[j] * nums[next(j)] > 0) {
+            while (nums[j] != 0 && (nums[j] > 0) == isForward) {
+                int nextIdx = next(j);
                 nums[j] = 0;
-                j = next(j);
+                j = nextIdx;
             }
         }
+
         return false;
+    }
+
+    private int getNext(int curr, boolean isForward) {
+        if (nums[curr] == 0 || (nums[curr] > 0) != isForward) {
+            return -1;
+        }
+        int nextIdx = next(curr);
+        if (nextIdx == curr) {
+            return -1;
+        }
+        return nextIdx;
     }
 
     private int next(int i) {
