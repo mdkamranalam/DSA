@@ -25,3 +25,6 @@ class Solution {
         return Math.max(Math.max(pro1, pro2), pro3);
     }
 }
+
+// Time Complexity: O(n)
+// Space Complexity: O(1)
