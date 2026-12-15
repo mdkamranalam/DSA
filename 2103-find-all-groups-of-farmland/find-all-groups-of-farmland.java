@@ -43,3 +43,6 @@ class Solution {
         return ans.toArray(new int[ans.size()][]);
     }
 }
+
+// Time Complexiyt: O(m * n)
+// Space Complexiyt: O(1)
