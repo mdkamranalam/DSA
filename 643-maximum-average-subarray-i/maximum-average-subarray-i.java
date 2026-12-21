@@ -4,19 +4,20 @@ class Solution {
             return 0;
         }
 
-        int left = 0;
-        int windowSum = 0;
-        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
 
-        for (int right = 0; right < nums.length; right++) {
-            windowSum += nums[right];
-            if (right - left + 1 == k) {
-                maxSum = Math.max(maxSum, windowSum);
-                windowSum -= nums[left];
-                left++;
+        for (int i = 0; i < k; i++) {
+            sum += nums[i];
+        }
+
+        int max = sum;
+        for (int i = k; i < nums.length; i++) {
+            sum += nums[i] - nums[i - k];
+            if (sum > max) {
+                max = sum;
             }
         }
 
-        return (double) maxSum / k;
+        return (double) max / k;
     }
 }
