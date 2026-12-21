@@ -4,17 +4,14 @@ class Solution {
             return 0;
         }
 
-        Map<Character, Integer> window = new HashMap<>();
+        int[] window = new int[128];
         int left = 0;
         int max = 0;
         for (int right = 0; right < s.length(); right++) {
             char ch = s.charAt(right);
-            while (window.containsKey(ch)) {
-                window.remove(s.charAt(left));
-                left++;
-            }
-            window.put(ch, right);
+            left = Math.max(window[ch], left);
             max = Math.max(max, right - left + 1);
+            window[ch] = right + 1;
         }
         return max;
     }
