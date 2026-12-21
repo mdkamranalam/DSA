@@ -4,16 +4,16 @@ class Solution {
             return 0;
         }
 
-        Set<Character> window = new HashSet<>();
+        Map<Character, Integer> window = new HashMap<>();
         int left = 0;
         int max = 0;
         for (int right = 0; right < s.length(); right++) {
             char ch = s.charAt(right);
-            while (window.contains(ch)) {
+            while (window.containsKey(ch)) {
                 window.remove(s.charAt(left));
                 left++;
             }
-            window.add(ch);
+            window.put(ch, right);
             max = Math.max(max, right - left + 1);
         }
         return max;
