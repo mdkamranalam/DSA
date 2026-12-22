@@ -3,8 +3,9 @@ class Solution {
         int sum = 0;
         int min = Integer.MAX_VALUE;
         int i = 0;
+        int j = 0;
 
-        for (int j = 0; j < nums.length; j++) {
+        while (j < nums.length) {
             sum += nums[j];
 
             while (sum >= target) {
@@ -12,6 +13,8 @@ class Solution {
                 sum -= nums[i];
                 i++;
             }
+
+            j++;
         }
 
         return min == Integer.MAX_VALUE ? 0 : min;
