@@ -1,32 +1,37 @@
 class Solution {
     public int maxProfit(int n, int[][] edges, int[] score) {
-        int[] prereq = new int[n];
-        for (int[] edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-            prereq[v] |= (1 << u);
+        int[] pre = new int[n];
+
+        for (int[] e : edges) {
+            pre[e[1]] |= 1 << e[0];
         }
 
-        int totalMasks = 1 << n;
-        int[] dp = new int[totalMasks];
+        int full = (1 << n) - 1;
+        int[] dp = new int[full + 1];
+
         Arrays.fill(dp, -1);
         dp[0] = 0;
 
-        for (int mask = 0; mask < totalMasks; mask++) {
-            if (dp[mask] == -1) {
-                continue;
-            }
+        for (int mask = 0; mask < full; mask++) {
+            if (dp[mask] < 0)continue;
 
             int pos = Integer.bitCount(mask) + 1;
+            int remaining = full ^ mask;
 
-            for (int i = 0; i < n; i++) {
-                if ((mask & (1 << i)) == 0 && (mask & prereq[i]) == prereq[i]) {
-                    int nextMask = mask | (1 << i);
-                    dp[nextMask] = Math.max(dp[nextMask], dp[mask] + score[i] * pos);
+            while (remaining != 0) {
+                int bit = remaining & -remaining;
+                remaining ^= bit;
+
+                int i = Integer.numberOfTrailingZeros(bit);
+
+                if ((mask & pre[i]) == pre[i]) {
+                    int next = mask | bit;
+                    dp[next] = Math.max(dp[next],
+                            dp[mask] + score[i] * pos);
                 }
             }
         }
 
-        return dp[totalMasks - 1];
+        return dp[full];
     }
 }
