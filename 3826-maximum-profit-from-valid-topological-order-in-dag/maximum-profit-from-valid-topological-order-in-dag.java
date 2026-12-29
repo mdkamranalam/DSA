@@ -26,8 +26,7 @@ class Solution {
 
                 if ((mask & pre[i]) == pre[i]) {
                     int next = mask | bit;
-                    dp[next] = Math.max(dp[next],
-                            dp[mask] + score[i] * pos);
+                    dp[next] = Math.max(dp[next], dp[mask] + score[i] * pos);
                 }
             }
         }
